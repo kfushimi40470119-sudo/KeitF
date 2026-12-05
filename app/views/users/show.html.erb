@@ -1,0 +1,21 @@
+<h2 class="page-title">マイページ</h2>
+
+<div class="profile-head">
+  <div>
+    <p class="profile-label">名前</p>
+    <p class="profile-name"><%= @user.name %></p>
+  </div>
+
+  <% if user_signed_in? && current_user.id == @user.id %>
+    <%= link_to "アカウント編集", edit_user_registration_path, class: "profile-edit-button" %>
+  <% end %>
+</div>
+
+<p class="profile-label">プロフィール</p>
+<p class="profile-text"><%= @user.profile %></p>
+
+<h3 class="section-title">投稿したスポット</h3>
+
+<div class="tweets-container">
+  <%= render partial: "tweets/tweet_card", collection: @user.tweets, as: :t %>
+</div>

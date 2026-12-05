@@ -1,0 +1,17 @@
+ja:
+  activerecord:
+    attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        current_password: 現在のパスワード
+        profile: プロフィール
+      tweet:
+        title: 場所の名前
+        area: 最寄り駅
+        visit_time: 訪問した時間帯
+        body: 詳細
+      comment:
+        content: コメント

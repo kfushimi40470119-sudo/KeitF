@@ -1,0 +1,23 @@
+<div class="auth-card">
+  <h2 class="page-title">ログイン</h2>
+  
+    <% if flash[:alert] %>
+    <p class="flash-alert"><%= flash[:alert] %></p>
+  <% end %>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="form-field">
+      <%= f.label :email, "メールアドレス", class: "form-label" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input", placeholder: "メールアドレスを入力" %>
+    </div>
+
+    <div class="form-field">
+      <%= f.label :password, "パスワード", class: "form-label" %>
+      <%= f.password_field :password, autocomplete: "current-password", class: "form-input", placeholder: "パスワードを入力" %>
+    </div>
+
+    <%= f.submit "ログイン", class: "submit-button" %>
+  <% end %>
+
+  <p class="auth-link"><%= link_to "新規登録はこちら", new_user_registration_path %></p>
+</div>

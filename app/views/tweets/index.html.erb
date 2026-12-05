@@ -1,0 +1,93 @@
+<h2 class="page-title">静かな場所を探す</h2>
+
+<% if flash[:alert] %>
+  <p class="flash-alert"><%= flash[:alert] %></p>
+<% end %>
+
+<%= form_tag({ controller: "tweets", action: "index" }, method: :get, class: "tag-search") do %>
+  <div class="chips">
+    <% Tag.all.each do |tag| %>
+      <%= check_box :tag_ids, tag.name, class: "chip-input", checked: params.dig(:tag_ids, tag.name) == "1" %>
+      <label for="tag_ids_<%= tag.name %>" class="chip-label"><%= tag.name %></label>
+    <% end %>
+  </div>
+  <%= submit_tag '検索' %>
+<% end %>
+
+<% if user_signed_in? %>
+  <%= form_tag({ controller: "tweets", action: "index" }, method: :get, class: "tag-add") do %>
+    <p>新しいタグを追加</p>
+    <%= text_field_tag :tag %>
+    <%= submit_tag 'タグを追加' %>
+  <% end %>
+
+  <% unused_tags = Tag.where(preset: false).left_joins(:tweet_tag_relations).where(tweet_tag_relations: { id: nil }) %>
+  <% if unused_tags.any? %>
+    <div class="tag-unused">
+      <p>使われていないタグ（削除できます）</p>
+      <% unused_tags.each do |tag| %>
+        <span class="unused-chip">
+          <%= tag.name %>
+          <%= button_to "×", tag_path(tag), method: :delete, class: "unused-delete",
+                form: { data: { turbo_confirm: "タグ「#{tag.name}」を削除しますか？" } } %>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+      <% if t.image.attached? %>
+        <%= image_tag t.image, class: "tweet-photo" %>
+      <% else %>
+        <div class="tweet-photo tweet-photo-empty"></div>
+      <% end %>
+
+      <div class="tweet-body">
+        <h3 class="tweet-title"><%= link_to (t.title.presence || "（名前なし）"), tweet_path(t.id) %></h3>
+        <p class="tweet-meta"><%= t.area %> ・ <%= t.visit_time %>時台に訪問</p>
+        <p class="tweet-tags"><%= t.tags.map(&:name).join(" ・ ") %></p>
+
+        <div class="tweet-foot">
+          <span class="tweet-author"><%= link_to t.user.name, user_path(t.user.id) %></span>
+          <span class="tweet-like">
+            <% if user_signed_in? %>
+              <% if current_user.already_liked?(t) %>
+                <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
+                  <i class="fa-solid fa-heart"></i> <%= t.likes.count %>
+                <% end %>
+              <% else %>
+                <%= link_to tweet_likes_path(t), data: { turbo_method: :post } do %>
+                  <i class="fa-regular fa-heart"></i> <%= t.likes.count %>
+                <% end %>
+              <% end %>
+            <% else %>
+              <i class="fa-regular fa-heart"></i> <%= t.likes.count %>
+            <% end %>
+          </span>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% map_tweets = @tweets.select { |tweet| tweet.latitude.present? && tweet.longitude.present? } %>
+
+<div class="index-map">
+  <h2>投稿場所マップ</h2>
+
+  <div
+    id="all-tweets-map"
+    data-controller="index-map"
+    data-index-map-markers-value="<%= map_tweets.map { |tweet|
+      {
+        id: tweet.id,
+        title: tweet.title,
+        latitude: tweet.latitude,
+        longitude: tweet.longitude
+      }
+    }.to_json %>"
+  ></div>
+</div>
