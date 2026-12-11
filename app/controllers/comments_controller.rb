@@ -8,7 +8,7 @@ class CommentsController < ApplicationController
     if comment.save
       redirect_to tweet_path(tweet)
     else
-      redirect_to tweet_path(tweet), alert: "コメントを入力してください"
+      redirect_to tweet_path(tweet), alert: comment.errors.full_messages.first
     end
   end
 

@@ -7,6 +7,9 @@ class TweetsController < ApplicationController
       flash.now[:alert] = "タグ名にスペースは使えません" unless tag.persisted?
     end
         @tweets = Tweet.all
+        if params[:region].present?
+          @tweets = @tweets.where(region: params[:region])
+        end
 
         if params[:tag_ids]
       @tweets = @tweets.to_a
@@ -23,12 +26,12 @@ class TweetsController < ApplicationController
   end
 
   def create
-    tweet = Tweet.new(tweet_params)
-    tweet.user_id = current_user.id
-    if tweet.save!
-      redirect_to :action => "index"
+    @tweet = Tweet.new(tweet_params)
+    @tweet.user_id = current_user.id
+    if @tweet.save
+      redirect_to tweets_path, notice: "投稿しました。"
     else
-      redirect_to :action => "new"
+      render :new, status: :unprocessable_entity
     end
   end
   def show
@@ -40,17 +43,17 @@ class TweetsController < ApplicationController
     @tweet = Tweet.find(params[:id])
   end
   def update
-    tweet = Tweet.find(params[:id])
-    if tweet.update(tweet_params)
-      redirect_to :action => "show", :id => tweet.id
+    @tweet = Tweet.find(params[:id])
+    if @tweet.update(tweet_params)
+      redirect_to tweet_path(@tweet), notice: "更新しました。"
     else
-      redirect_to :action => "edit", :id => tweet.id
+      render :edit, status: :unprocessable_entity
     end
   end
   def destroy
     tweet = Tweet.find(params[:id])
     tweet.destroy
-    redirect_to action: :index
+    redirect_to tweets_path, notice: "投稿を削除しました。"
   end
 
   private
@@ -63,6 +66,7 @@ class TweetsController < ApplicationController
   def tweet_params
     params.require(:tweet).permit(
       :title,
+      :region,
       :area,
       :visit_time,
       :body,

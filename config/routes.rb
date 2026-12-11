@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
   resources :users, only: [:show]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -17,5 +17,6 @@ Rails.application.routes.draw do
     resources :comments, only: [:create, :destroy]
   end
     resources :tags, only: [:destroy]
+  get "privacy", to: "pages#privacy"
   root "pages#top"
 end

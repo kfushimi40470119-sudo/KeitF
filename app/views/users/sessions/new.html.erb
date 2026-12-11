@@ -19,5 +19,13 @@
     <%= f.submit "ログイン", class: "submit-button" %>
   <% end %>
 
+  <div class="auth-divider">または</div>
+
+  <%= button_to "Googleでログイン",
+        user_google_oauth2_omniauth_authorize_path,
+        method: :post,
+        data: { turbo: false },
+        class: "google-auth-button" %>
+
   <p class="auth-link"><%= link_to "新規登録はこちら", new_user_registration_path %></p>
 </div>

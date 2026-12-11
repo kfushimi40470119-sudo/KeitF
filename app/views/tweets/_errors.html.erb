@@ -1,0 +1,10 @@
+<% if tweet.errors.any? %>
+  <div class="error-box">
+    <p class="error-title">入力内容を確認してください</p>
+    <ul class="error-list">
+      <% tweet.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

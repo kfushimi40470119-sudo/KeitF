@@ -48,3 +48,16 @@
 .section-title + .tweets-container {
   margin-top: 20px;
 }
+
+@media (max-width: 768px) {
+  .profile-head {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .profile-name {
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+}

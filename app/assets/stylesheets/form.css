@@ -183,3 +183,39 @@
   border-radius: 8px;
   object-fit: cover;
 }
+
+@media (max-width: 768px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .form-tags {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .image-drop {
+    padding: 0 12px;
+  }
+
+  .image-drop input[type="file"] {
+    width: 100%;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .map-search .form-input {
+    min-width: 0;
+  }
+
+  .map-coords {
+    flex-wrap: wrap;
+  }
+
+  .form-current-image {
+    max-width: 100%;
+    height: auto;
+  }
+}

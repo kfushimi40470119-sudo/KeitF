@@ -62,11 +62,15 @@
 
 <div class="spot-likes">
   <h3>いいねしたユーザー</h3>
-  <ul>
-    <% @tweet.liked_users.each do |user| %>
-      <li><%= link_to user.name, user_path(user.id) %></li>
-    <% end %>
-  </ul>
+  <% if @tweet.liked_users.any? %>
+    <ul>
+      <% @tweet.liked_users.each do |user| %>
+        <li><%= link_to user.name, user_path(user.id) %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="spot-likes-empty">まだいいねはありません</p>
+  <% end %>
 </div>
 
 <div class="spot-comments">

@@ -39,3 +39,49 @@
   object-fit: cover;
   border-radius: 12px;
 }
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.top-button-primary,
+.top-button-secondary {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.top-button-primary {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.top-button-secondary {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.top-button-secondary:hover {
+  background-color: rgba(200, 155, 109, 0.12);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .top-text {
+    max-width: none;
+  }
+
+  .top-lead {
+    margin-bottom: 28px;
+  }
+}

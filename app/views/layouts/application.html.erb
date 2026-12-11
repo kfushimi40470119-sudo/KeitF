@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Keit F" %></title>
+    <title><%= content_for(:title) || "そっと" %></title>
     <script src="https://kit.fontawesome.com/2b9b4498f5.js" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Keit F">
+    <meta name="application-name" content="そっと">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -39,7 +39,12 @@
 
   <body>
 <header>
-  <h1><%= link_to "そっと", root_path %></h1>
+  <h1>
+    <%= link_to root_path, class: "site-logo" do %>
+      <i class="fa-solid fa-moon site-logo-icon"></i>
+      <span>そっと</span>
+    <% end %>
+  </h1>
   <div class="header-list">
     <ul>
       <li><%= link_to "一覧", tweets_path %></li>
@@ -56,6 +61,9 @@
   </div>
 </header>
  <main>
+  <% if notice %>
+    <p class="flash-notice"><%= notice %></p>
+  <% end %>
   <%= yield %>
  </main>
  </body>
