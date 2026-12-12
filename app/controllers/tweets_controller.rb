@@ -10,6 +10,13 @@ class TweetsController < ApplicationController
         if params[:region].present?
           @tweets = @tweets.where(region: params[:region])
         end
+        if params[:time_slot].present? && Tweet::TIME_SLOTS.key?(params[:time_slot])
+          @tweets = @tweets.where(visit_time: Tweet::TIME_SLOTS[params[:time_slot]])
+        end
+        if params[:keyword].present?
+          q = "%#{ActiveRecord::Base.sanitize_sql_like(params[:keyword].strip.downcase)}%"
+          @tweets = @tweets.where("LOWER(title) LIKE :q OR LOWER(area) LIKE :q OR LOWER(body) LIKE :q", q: q)
+        end
 
         if params[:tag_ids]
       @tweets = @tweets.to_a

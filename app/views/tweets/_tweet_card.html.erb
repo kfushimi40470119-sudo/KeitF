@@ -7,7 +7,7 @@
 
   <div class="tweet-body">
     <h3 class="tweet-title"><%= link_to (t.title.presence || "（名前なし）"), tweet_path(t.id) %></h3>
-    <p class="tweet-meta"><%= t.area %> ・ <%= t.visit_time %>時台に訪問</p>
+    <p class="tweet-meta"><%= [t.region, t.area, "#{t.visit_time}時台に訪問"].compact_blank.join(" ・ ") %></p>
     <p class="tweet-tags"><%= t.tags.map(&:name).join(" ・ ") %></p>
 
     <div class="tweet-foot">

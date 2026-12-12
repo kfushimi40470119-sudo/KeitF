@@ -9,7 +9,7 @@
 
     <div class="spot-info">
     <h2 class="spot-title"><%= @tweet.title %></h2>
-    <p class="spot-meta"><%= @tweet.area %> ・ <%= @tweet.visit_time %>時台に訪問</p>
+    <p class="spot-meta"><%= [@tweet.region, @tweet.area, "#{@tweet.visit_time}時台に訪問"].compact_blank.join(" ・ ") %></p>
     <p class="spot-body"><%= @tweet.body %></p>
 
     <div class="spot-tags">
@@ -31,7 +31,10 @@
             <% end %>
           <% end %>
         <% else %>
-          <i class="fa-regular fa-heart"></i> <%= @tweet.likes.count %>
+          <%= link_to new_user_session_path do %>
+            <i class="fa-regular fa-heart"></i> <%= @tweet.likes.count %>
+          <% end %>
+          <span class="guest-hint">（<%= link_to "ログイン", new_user_session_path %>するといいねできます）</span>
         <% end %>
       </div>
 
@@ -85,6 +88,8 @@
       <%= f.text_area :content, class: "form-textarea comment-textarea", placeholder: "コメントを入力" %>
       <%= f.submit "コメントする", class: "submit-button" %>
     <% end %>
+  <% else %>
+    <p class="guest-hint"><%= link_to "ログイン", new_user_session_path %>するとコメントを投稿できます。</p>
   <% end %>
 
   <div class="comment-list">

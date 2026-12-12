@@ -66,6 +66,12 @@
   <% end %>
   <%= yield %>
  </main>
+ <footer class="site-footer">
+   <div class="footer-inner">
+     <span class="footer-copy">&copy; そっと</span>
+     <%= link_to "プライバシーポリシー", privacy_path, class: "footer-link" %>
+   </div>
+ </footer>
  </body>
  <script
    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"

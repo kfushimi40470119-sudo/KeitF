@@ -1,5 +1,11 @@
 class Tweet < ApplicationRecord
     REGIONS = %w[北海道 東北 関東 中部 近畿 中国 四国 九州・沖縄 海外].freeze
+    TIME_SLOTS = {
+      "朝（5〜10時台）" => %w[5 6 7 8 9 10],
+      "昼（11〜15時台）" => %w[11 12 13 14 15],
+      "夕方（16〜19時台）" => %w[16 17 18 19],
+      "夜・深夜（20〜4時台）" => %w[20 21 22 23 0 1 2 3 4]
+    }.freeze
 
     belongs_to :user
     has_many :likes, dependent: :destroy

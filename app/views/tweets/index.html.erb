@@ -5,9 +5,21 @@
 <% end %>
 
 <%= form_tag({ controller: "tweets", action: "index" }, method: :get, class: "search-form") do %>
-  <div class="region-search">
-    <label for="region" class="region-label">エリア</label>
-    <%= select_tag :region, options_for_select(Tweet::REGIONS, params[:region]), include_blank: "すべてのエリア", class: "region-select" %>
+  <div class="search-filters">
+    <div class="search-filter-item">
+      <label for="region" class="region-label">エリア</label>
+      <%= select_tag :region, options_for_select(Tweet::REGIONS, params[:region]), include_blank: "すべてのエリア", class: "region-select" %>
+    </div>
+
+    <div class="search-filter-item">
+      <label for="time_slot" class="region-label">時間帯</label>
+      <%= select_tag :time_slot, options_for_select(Tweet::TIME_SLOTS.keys, params[:time_slot]), include_blank: "すべての時間帯", class: "region-select" %>
+    </div>
+
+    <div class="search-filter-item search-keyword-item">
+      <label for="keyword" class="region-label">キーワード</label>
+      <%= text_field_tag :keyword, params[:keyword], placeholder: "場所名・最寄り駅・詳細", class: "keyword-input" %>
+    </div>
   </div>
 
   <div class="tag-search">
@@ -43,6 +55,7 @@
   <% end %>
 <% end %>
 
+<% if @tweets.any? %>
 <div class="tweets-container">
   <% @tweets.each do |t| %>
     <div class="tweet">
@@ -54,7 +67,7 @@
 
       <div class="tweet-body">
         <h3 class="tweet-title"><%= link_to (t.title.presence || "（名前なし）"), tweet_path(t.id) %></h3>
-        <p class="tweet-meta"><%= t.area %> ・ <%= t.visit_time %>時台に訪問</p>
+        <p class="tweet-meta"><%= [t.region, t.area, "#{t.visit_time}時台に訪問"].compact_blank.join(" ・ ") %></p>
         <p class="tweet-tags"><%= t.tags.map(&:name).join(" ・ ") %></p>
 
         <div class="tweet-foot">
@@ -79,6 +92,9 @@
     </div>
   <% end %>
 </div>
+<% else %>
+  <p class="tweets-empty">条件に合う場所は見つかりませんでした。</p>
+<% end %>
 
 <% map_tweets = @tweets.select { |tweet| tweet.latitude.present? && tweet.longitude.present? } %>
 
