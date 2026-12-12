@@ -6,7 +6,7 @@ class TweetsController < ApplicationController
       tag = Tag.find_or_create_by(name: params[:tag])
       flash.now[:alert] = "タグ名にスペースは使えません" unless tag.persisted?
     end
-        @tweets = Tweet.all
+        @tweets = Tweet.order(created_at: :desc)
         if params[:region].present?
           @tweets = @tweets.where(region: params[:region])
         end
@@ -26,6 +26,14 @@ class TweetsController < ApplicationController
         end
       end
     end
+
+    per_page = 12
+    all_tweets = @tweets.to_a
+    @total_pages = (all_tweets.size.to_f / per_page).ceil
+    @current_page = params[:page].to_i
+    @current_page = 1 if @current_page < 1
+    @current_page = @total_pages if @total_pages > 0 && @current_page > @total_pages
+    @tweets = all_tweets.slice((@current_page - 1) * per_page, per_page) || []
   end
 
       def new

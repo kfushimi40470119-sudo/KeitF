@@ -92,6 +92,26 @@
     </div>
   <% end %>
 </div>
+
+<% if @total_pages > 1 %>
+  <nav class="pagination">
+    <% if @current_page > 1 %>
+      <%= link_to "← 前へ", tweets_path(request.query_parameters.merge(page: @current_page - 1)), class: "page-link" %>
+    <% end %>
+
+    <% (1..@total_pages).each do |page| %>
+      <% if page == @current_page %>
+        <span class="page-link page-current"><%= page %></span>
+      <% else %>
+        <%= link_to page, tweets_path(request.query_parameters.merge(page: page)), class: "page-link" %>
+      <% end %>
+    <% end %>
+
+    <% if @current_page < @total_pages %>
+      <%= link_to "次へ →", tweets_path(request.query_parameters.merge(page: @current_page + 1)), class: "page-link" %>
+    <% end %>
+  </nav>
+<% end %>
 <% else %>
   <p class="tweets-empty">条件に合う場所は見つかりませんでした。</p>
 <% end %>

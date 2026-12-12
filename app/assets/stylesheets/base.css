@@ -628,6 +628,36 @@ span.guest-hint {
   margin-left: 8px;
 }
 
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.page-link {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--color-text-sub);
+  border-radius: 18px;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.page-link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.page-current {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
 @media (max-width: 768px) {
   header {
     flex-direction: column;
@@ -709,5 +739,19 @@ span.guest-hint {
   .spot-likes ul {
     flex-wrap: wrap;
     gap: 12px 20px;
+  }
+
+  .search-filter-item {
+    width: 100%;
+  }
+
+  .region-label {
+    white-space: nowrap;
+  }
+
+  .keyword-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
   }
 }
