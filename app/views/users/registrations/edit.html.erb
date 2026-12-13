@@ -14,25 +14,27 @@
       <%= f.text_area :profile, class: "form-textarea", placeholder: "プロフィールを入力" %>
     </div>
 
-    <div class="form-field">
-      <%= f.label :email, "メールアドレス", class: "form-label" %>
-      <%= f.email_field :email, autocomplete: "email", class: "form-input", placeholder: "メールアドレスを入力" %>
-    </div>
+    <% if resource.provider.blank? %>
+      <div class="form-field">
+        <%= f.label :email, "メールアドレス", class: "form-label" %>
+        <%= f.email_field :email, autocomplete: "email", class: "form-input", placeholder: "メールアドレスを入力" %>
+      </div>
 
-    <div class="form-field">
-      <%= f.label :password, "新しいパスワード（変更しない場合は空欄）", class: "form-label" %>
-      <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: "パスワードを入力" %>
-    </div>
+      <div class="form-field">
+        <%= f.label :password, "新しいパスワード（変更しない場合は空欄）", class: "form-label" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: "パスワードを入力" %>
+      </div>
 
-    <div class="form-field">
-      <%= f.label :password_confirmation, "新しいパスワード（確認）", class: "form-label" %>
-      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: "もう一度入力" %>
-    </div>
+      <div class="form-field">
+        <%= f.label :password_confirmation, "新しいパスワード（確認）", class: "form-label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: "もう一度入力" %>
+      </div>
 
-    <div class="form-field">
-      <%= f.label :current_password, "現在のパスワード（変更の確認に必要）", class: "form-label" %>
-      <%= f.password_field :current_password, autocomplete: "current-password", class: "form-input", placeholder: "現在のパスワードを入力" %>
-    </div>
+      <div class="form-field">
+        <%= f.label :current_password, "現在のパスワード（変更の確認に必要）", class: "form-label" %>
+        <%= f.password_field :current_password, autocomplete: "current-password", class: "form-input", placeholder: "現在のパスワードを入力" %>
+      </div>
+    <% end %>
 
     <%= f.submit "更新する", class: "submit-button" %>
   <% end %>
