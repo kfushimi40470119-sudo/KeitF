@@ -21,5 +21,6 @@ Rails.application.routes.draw do
   end
     resources :tags, only: [:destroy]
   get "privacy", to: "pages#privacy"
+  get "terms", to: "pages#terms"
   root "pages#top"
 end

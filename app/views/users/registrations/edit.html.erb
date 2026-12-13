@@ -38,4 +38,14 @@
   <% end %>
 
   <p class="auth-link"><%= link_to "マイページに戻る", user_path(resource) %></p>
+
+  <div class="auth-danger">
+    <h3 class="auth-danger-title">退会について</h3>
+    <p class="auth-danger-text">退会すると、アカウントとこれまでの投稿・コメント・いいねがすべて削除され、元に戻せません。</p>
+    <%= button_to "退会する",
+          registration_path(resource_name),
+          method: :delete,
+          class: "delete-button auth-danger-button",
+          form: { data: { turbo_confirm: "本当に退会しますか？投稿やコメントもすべて削除され、元に戻せません。" } } %>
+  </div>
 </div>

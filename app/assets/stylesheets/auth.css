@@ -76,3 +76,26 @@
 .google-auth-button:hover {
   opacity: 0.85;
 }
+
+.auth-danger {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-card);
+}
+
+.auth-danger-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
+.auth-danger-text {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.auth-danger-button {
+  width: 100%;
+}
